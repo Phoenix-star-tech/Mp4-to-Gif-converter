@@ -1,0 +1,1438 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Free MP4 to GIF Converter Online | Video to GIF</title>
+  <meta
+    name="description"
+    content="Convert MP4 videos to GIFs online for free. Adjust FPS, width, start time, and duration, then download your GIF. Fast, private, browser-based conversion with no video upload."
+  >
+  <meta
+    name="keywords"
+    content="MP4 to GIF, MP4 to GIF converter, video to GIF, convert MP4 to GIF online, free GIF converter, video GIF maker, create GIF from video"
+  >
+  <meta name="author" content="MP4 to GIF Converter">
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  >
+
+  <!-- Change this to your real URL after deployment -->
+  <!-- <link rel="canonical" href="https://yourdomain.com/mp4-to-gif"> -->
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta
+    property="og:title"
+    content="Free MP4 to GIF Converter Online"
+  >
+  <meta
+    property="og:description"
+    content="Convert MP4 videos to GIFs directly in your browser. No video upload required. Choose FPS, size, start time, and duration, then download your GIF."
+  >
+  <meta property="og:site_name" content="MP4 to GIF Converter">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="Free MP4 to GIF Converter Online"
+  >
+  <meta
+    name="twitter:description"
+    content="Turn MP4 videos into GIFs directly in your browser. Private, free, and easy to use."
+  >
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#f6f4ee">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free MP4 to GIF Converter",
+    "description": "A browser-based tool for converting MP4 videos and other video files into GIFs without uploading the source video to a server.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and a modern web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Convert MP4 to GIF online",
+      "Adjust GIF FPS",
+      "Resize GIF width",
+      "Choose video start time",
+      "Choose GIF duration",
+      "Preview video before conversion",
+      "Download converted GIF",
+      "Private browser-based conversion"
+    ]
+  }
+  </script>
+
+  <!-- GIF Encoder -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"
+    defer
+  ></script>
+
+  <style>
+    :root {
+      --ink: #1b1b1f;
+      --paper: #f6f4ee;
+      --line: #1b1b1f;
+      --accent: #3b5bfd;
+      --accent-ink: #ffffff;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.05;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    p.sub {
+      margin: 0;
+      color: #55555c;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .card {
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .drop {
+      border: 2px dashed #b9b6ab;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition:
+        border-color .15s ease,
+        background .15s ease;
+    }
+
+    .drop:hover,
+    .drop.drag,
+    .drop:focus {
+      border-color: var(--accent);
+      background: #f0f2ff;
+      outline: none;
+    }
+
+    .drop input {
+      display: none;
+    }
+
+    .drop .hint {
+      font-size: 13px;
+      color: #7a7871;
+      margin-top: 6px;
+    }
+
+    .drop .filename {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-top: 10px;
+      word-break: break-all;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+      margin-top: 16px;
+      border: 1px solid #ddd;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #7a7871;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #c9c6bc;
+      font-family: var(--mono);
+      font-size: 14px;
+      background: #fbfaf7;
+    }
+
+    input[type="number"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    button.primary {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      cursor: pointer;
+    }
+
+    button.primary:disabled {
+      background: #c9c6bc;
+      cursor: not-allowed;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+      display: none;
+    }
+
+    .progress-wrap.show {
+      display: block;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: #e7e4da;
+      width: 100%;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width .1s linear;
+    }
+
+    .progress-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #55555c;
+      margin-top: 8px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result img {
+      max-width: 100%;
+      border: 1px solid #ddd;
+    }
+
+    .result a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 22px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .result a:hover {
+      opacity: .9;
+    }
+
+    footer {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #9a978d;
+      text-align: center;
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .seo-content {
+      margin-top: 32px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #ddd;
+    }
+
+    .seo-content h2 {
+      font-size: 22px;
+      margin: 0 0 12px;
+    }
+
+    .seo-content h3 {
+      font-size: 17px;
+      margin: 22px 0 8px;
+    }
+
+    .seo-content p,
+    .seo-content li {
+      color: #55555c;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .seo-content ul {
+      padding-left: 20px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 14px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .row {
+        gap: 12px;
+      }
+
+      .field {
+        min-width: calc(50% - 6px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="wrap">
+
+    <header>
+      <div class="eyebrow">
+        Free · Private · Browser-based
+      </div>
+
+      <h1>
+        Free MP4 to GIF Converter
+      </h1>
+
+      <p class="sub">
+        Convert MP4 videos to GIFs online directly in your browser.
+        Your video stays on your device and is never uploaded to a server.
+      </p>
+    </header>
+
+    <section
+      class="card"
+      aria-labelledby="converter-heading"
+    >
+
+      <h2
+        id="converter-heading"
+        class="visually-hidden"
+      >
+        Convert MP4 Video to GIF
+      </h2>
+
+      <label
+        for="fileInput"
+        class="visually-hidden"
+      >
+        Choose video file
+      </label>
+
+      <div
+        class="drop"
+        id="drop"
+        role="button"
+        tabindex="0"
+        aria-label="Choose a video to convert to GIF"
+      >
+
+        <input
+          type="file"
+          id="fileInput"
+          accept="video/mp4,video/*"
+        >
+
+        <div>
+          <strong>
+            Choose a video to convert to GIF
+          </strong>
+        </div>
+
+        <div class="hint">
+          Click to choose a file, or drag and drop a video here
+        </div>
+
+        <div class="hint">
+          MP4 recommended · works best with clips under 30 seconds
+        </div>
+
+        <div
+          class="filename"
+          id="filename"
+        ></div>
+
+      </div>
+
+      <video
+        id="preview"
+        controls
+        playsinline
+        style="display:none;"
+        aria-label="Selected video preview"
+      ></video>
+
+      <div class="row">
+
+        <div class="field">
+          <label for="fps">
+            FPS
+          </label>
+
+          <input
+            type="number"
+            id="fps"
+            value="10"
+            min="1"
+            max="30"
+          >
+        </div>
+
+        <div class="field">
+          <label for="width">
+            Width (px)
+          </label>
+
+          <input
+            type="number"
+            id="width"
+            value="480"
+            min="50"
+            max="1280"
+          >
+        </div>
+
+        <div class="field">
+          <label for="start">
+            Start (s)
+          </label>
+
+          <input
+            type="number"
+            id="start"
+            value="0"
+            min="0"
+            step="0.1"
+          >
+        </div>
+
+        <div class="field">
+          <label for="duration">
+            Duration (s)
+          </label>
+
+          <input
+            type="number"
+            id="duration"
+            value="3"
+            min="0.1"
+            step="0.1"
+          >
+        </div>
+
+      </div>
+
+      <button
+        class="primary"
+        id="convertBtn"
+        disabled
+        type="button"
+      >
+        Convert MP4 to GIF
+      </button>
+
+      <div
+        class="progress-wrap"
+        id="progressWrap"
+        aria-live="polite"
+      >
+
+        <div class="progress-track">
+          <div
+            class="progress-bar"
+            id="progressBar"
+          ></div>
+        </div>
+
+        <div
+          class="progress-label"
+          id="progressLabel"
+        >
+          Capturing frames…
+        </div>
+
+      </div>
+
+      <div
+        class="result"
+        id="result"
+        aria-live="polite"
+      >
+
+        <img
+          id="resultImg"
+          alt="Converted GIF preview"
+        >
+
+        <br>
+
+        <a
+          id="downloadLink"
+          download="converted.gif"
+        >
+          Download GIF
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- SEO-friendly informational content -->
+
+    <section
+      class="seo-content"
+      aria-labelledby="about-heading"
+    >
+
+      <h2 id="about-heading">
+        Free Online MP4 to GIF Converter
+      </h2>
+
+      <p>
+        Easily convert MP4 videos into animated GIFs with this free
+        online MP4 to GIF converter. Select a video, choose the GIF
+        frame rate and width, set the starting point and duration,
+        then convert and download your GIF.
+      </p>
+
+      <h3>
+        How to Convert MP4 to GIF
+      </h3>
+
+      <ol>
+        <li>
+          Choose or drag and drop your MP4 video into the converter.
+        </li>
+
+        <li>
+          Select the desired FPS and GIF width.
+        </li>
+
+        <li>
+          Choose the start time and duration of your GIF.
+        </li>
+
+        <li>
+          Click <strong>Convert MP4 to GIF</strong>.
+        </li>
+
+        <li>
+          Preview your GIF and click
+          <strong>Download GIF</strong>.
+        </li>
+      </ol>
+
+      <h3>
+        Private Video to GIF Conversion
+      </h3>
+
+      <p>
+        This converter processes your video directly in your web
+        browser. The selected video does not need to be uploaded to
+        a server, making it convenient for private video conversion.
+      </p>
+
+      <h3>
+        Customize Your GIF
+      </h3>
+
+      <ul>
+        <li>
+          Adjust FPS to control animation smoothness.
+        </li>
+
+        <li>
+          Set the GIF width to control output size.
+        </li>
+
+        <li>
+          Select the exact starting point of the video.
+        </li>
+
+        <li>
+          Choose how many seconds of the video to convert.
+        </li>
+      </ul>
+
+    </section>
+
+    <footer>
+      Free MP4 to GIF converter · Runs entirely in your browser
+      via canvas and gif.js. No server upload.
+    </footer>
+
+  </main>
+
+  <noscript>
+    <div
+      style="
+        max-width:640px;
+        margin:20px auto;
+        padding:16px;
+        border:1px solid #ccc;
+        background:#fff;
+      "
+    >
+      <strong>JavaScript is required.</strong>
+      This MP4 to GIF converter processes videos directly in your
+      browser, so please enable JavaScript to convert and download GIFs.
+    </div>
+  </noscript>
+
+  <canvas
+    id="canvas"
+    style="display:none;"
+  ></canvas>
+
+  <script>
+
+    const fileInput =
+      document.getElementById('fileInput');
+
+    const drop =
+      document.getElementById('drop');
+
+    const filenameEl =
+      document.getElementById('filename');
+
+    const preview =
+      document.getElementById('preview');
+
+    const convertBtn =
+      document.getElementById('convertBtn');
+
+    const canvas =
+      document.getElementById('canvas');
+
+    const ctx =
+      canvas.getContext('2d');
+
+    const progressWrap =
+      document.getElementById('progressWrap');
+
+    const progressBar =
+      document.getElementById('progressBar');
+
+    const progressLabel =
+      document.getElementById('progressLabel');
+
+    const result =
+      document.getElementById('result');
+
+    const resultImg =
+      document.getElementById('resultImg');
+
+    const downloadLink =
+      document.getElementById('downloadLink');
+
+
+    let videoFile = null;
+
+    let workerBlobUrl = null;
+
+    let workerLoadError = null;
+
+
+    /*
+     * Pre-fetch gif.js worker script and convert it
+     * into a same-origin Blob URL.
+     */
+
+    (async function preloadWorker() {
+
+      try {
+
+        const resp = await fetch(
+          'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+        );
+
+        if (!resp.ok) {
+          throw new Error(
+            'HTTP ' + resp.status
+          );
+        }
+
+        const text =
+          await resp.text();
+
+        const blob =
+          new Blob(
+            [text],
+            {
+              type: 'application/javascript'
+            }
+          );
+
+        workerBlobUrl =
+          URL.createObjectURL(blob);
+
+      } catch (err) {
+
+        workerLoadError = err;
+
+        console.error(
+          'Could not preload gif.js worker script:',
+          err
+        );
+
+      }
+
+    })();
+
+
+    /*
+     * File selection
+     */
+
+    drop.addEventListener(
+      'click',
+      () => fileInput.click()
+    );
+
+
+    /*
+     * Keyboard accessibility
+     */
+
+    drop.addEventListener(
+      'keydown',
+      e => {
+
+        if (
+          e.key === 'Enter' ||
+          e.key === ' '
+        ) {
+
+          e.preventDefault();
+
+          fileInput.click();
+
+        }
+
+      }
+    );
+
+
+    /*
+     * Drag and drop
+     */
+
+    drop.addEventListener(
+      'dragover',
+      e => {
+
+        e.preventDefault();
+
+        drop.classList.add('drag');
+
+      }
+    );
+
+
+    drop.addEventListener(
+      'dragleave',
+      () => {
+
+        drop.classList.remove('drag');
+
+      }
+    );
+
+
+    drop.addEventListener(
+      'drop',
+      e => {
+
+        e.preventDefault();
+
+        drop.classList.remove('drag');
+
+        if (
+          e.dataTransfer.files.length
+        ) {
+
+          handleFile(
+            e.dataTransfer.files[0]
+          );
+
+        }
+
+      }
+    );
+
+
+    /*
+     * Normal file picker
+     */
+
+    fileInput.addEventListener(
+      'change',
+      () => {
+
+        if (
+          fileInput.files.length
+        ) {
+
+          handleFile(
+            fileInput.files[0]
+          );
+
+        }
+
+      }
+    );
+
+
+    /*
+     * Handle selected video
+     */
+
+    function handleFile(file) {
+
+      if (
+        !file ||
+        !file.type.startsWith('video/')
+      ) {
+
+        alert(
+          'Please select a valid video file.'
+        );
+
+        return;
+
+      }
+
+      videoFile = file;
+
+      filenameEl.textContent =
+        file.name;
+
+      const url =
+        URL.createObjectURL(file);
+
+      preview.src = url;
+
+      preview.style.display =
+        'block';
+
+      preview.onloadedmetadata =
+        () => {
+
+          document
+            .getElementById('duration')
+            .value =
+            Math.min(
+              3,
+              preview.duration
+            ).toFixed(1);
+
+          convertBtn.disabled =
+            false;
+
+        };
+
+      result.classList.remove(
+        'show'
+      );
+
+    }
+
+
+    /*
+     * Start conversion
+     */
+
+    convertBtn.addEventListener(
+      'click',
+      async () => {
+
+        if (!videoFile) {
+          return;
+        }
+
+        try {
+
+          await runConversion();
+
+        } catch (err) {
+
+          console.error(err);
+
+          progressLabel.textContent =
+            'Error: ' +
+            (
+              err &&
+              err.message
+                ? err.message
+                : 'Conversion failed.'
+            );
+
+          convertBtn.disabled =
+            false;
+
+        }
+
+      }
+    );
+
+
+    /*
+     * Main conversion process
+     */
+
+    async function runConversion() {
+
+      const fps =
+        Math.max(
+          1,
+          Math.min(
+            30,
+            parseInt(
+              document.getElementById('fps').value
+            ) || 10
+          )
+        );
+
+
+      const targetWidth =
+        Math.max(
+          50,
+          parseInt(
+            document.getElementById('width').value
+          ) || 480
+        );
+
+
+      const start =
+        Math.max(
+          0,
+          parseFloat(
+            document.getElementById('start').value
+          ) || 0
+        );
+
+
+      const duration =
+        Math.max(
+          0.1,
+          parseFloat(
+            document.getElementById('duration').value
+          ) || 3
+        );
+
+
+      convertBtn.disabled =
+        true;
+
+      result.classList.remove(
+        'show'
+      );
+
+      progressWrap.classList.add(
+        'show'
+      );
+
+      progressBar.style.width =
+        '0%';
+
+      progressLabel.textContent =
+        'Loading video…';
+
+
+      /*
+       * Create temporary video element
+       */
+
+      const vid =
+        document.createElement('video');
+
+      vid.src =
+        URL.createObjectURL(
+          videoFile
+        );
+
+      vid.muted =
+        true;
+
+      vid.playsInline =
+        true;
+
+
+      await new Promise(
+        resolve => {
+
+          vid.onloadedmetadata =
+            resolve;
+
+        }
+      );
+
+
+      /*
+       * Calculate GIF dimensions
+       */
+
+      const scale =
+        targetWidth /
+        vid.videoWidth;
+
+      const targetHeight =
+        Math.round(
+          vid.videoHeight *
+          scale
+        );
+
+
+      canvas.width =
+        targetWidth;
+
+      canvas.height =
+        targetHeight;
+
+
+      /*
+       * Calculate frames
+       */
+
+      const frameCount =
+        Math.max(
+          1,
+          Math.round(
+            duration * fps
+          )
+        );
+
+
+      const frameInterval =
+        1 / fps;
+
+
+      const end =
+        Math.min(
+          start + duration,
+          vid.duration
+        );
+
+
+      /*
+       * Load GIF worker
+       */
+
+      if (!workerBlobUrl) {
+
+        try {
+
+          const resp =
+            await fetch(
+              'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+            );
+
+          if (!resp.ok) {
+            throw new Error(
+              'HTTP ' + resp.status
+            );
+          }
+
+          const text =
+            await resp.text();
+
+          workerBlobUrl =
+            URL.createObjectURL(
+              new Blob(
+                [text],
+                {
+                  type:
+                    'application/javascript'
+                }
+              )
+            );
+
+        } catch (err) {
+
+          progressLabel.textContent =
+            'Error: could not load the GIF encoder worker. Check your internet connection.';
+
+          convertBtn.disabled =
+            false;
+
+          return;
+
+        }
+
+      }
+
+
+      /*
+       * Create GIF encoder
+       */
+
+      const gif =
+        new GIF({
+
+          workers: 2,
+
+          quality: 10,
+
+          width:
+            targetWidth,
+
+          height:
+            targetHeight,
+
+          workerScript:
+            workerBlobUrl
+
+        });
+
+
+      /*
+       * Safety timeout
+       */
+
+      const stallTimeout =
+        setTimeout(
+          () => {
+
+            progressLabel.textContent =
+              'Error: encoding timed out. Try a shorter clip, lower FPS, or smaller width.';
+
+            convertBtn.disabled =
+              false;
+
+          },
+          60000
+        );
+
+
+      gif.on(
+        'finished',
+        () => {
+
+          clearTimeout(
+            stallTimeout
+          );
+
+        }
+      );
+
+
+      gif.on(
+        'abort',
+        () => {
+
+          clearTimeout(
+            stallTimeout
+          );
+
+          progressLabel.textContent =
+            'Error: GIF encoding was aborted.';
+
+          convertBtn.disabled =
+            false;
+
+        }
+      );
+
+
+      /*
+       * Capture video frames
+       */
+
+      progressLabel.textContent =
+        `Capturing frames (0/${frameCount})…`;
+
+
+      for (
+        let i = 0;
+        i < frameCount;
+        i++
+      ) {
+
+        const t =
+          start +
+          i * frameInterval;
+
+
+        if (t > end) {
+          break;
+        }
+
+
+        await seekTo(
+          vid,
+          t
+        );
+
+
+        ctx.drawImage(
+          vid,
+          0,
+          0,
+          targetWidth,
+          targetHeight
+        );
+
+
+        const imageData =
+          ctx.getImageData(
+            0,
+            0,
+            targetWidth,
+            targetHeight
+          );
+
+
+        gif.addFrame(
+          imageData,
+          {
+            delay:
+              Math.round(
+                frameInterval * 1000
+              )
+          }
+        );
+
+
+        progressBar.style.width =
+          `${Math.round(
+            ((i + 1) / frameCount) * 50
+          )}%`;
+
+
+        progressLabel.textContent =
+          `Capturing frames (${i + 1}/${frameCount})…`;
+
+      }
+
+
+      /*
+       * Encoding progress
+       */
+
+      gif.on(
+        'progress',
+        p => {
+
+          progressBar.style.width =
+            `${50 + Math.round(p * 50)}%`;
+
+          progressLabel.textContent =
+            `Encoding GIF… ${Math.round(
+              p * 100
+            )}%`;
+
+        }
+      );
+
+
+      /*
+       * Finished GIF
+       */
+
+      gif.on(
+        'finished',
+        blob => {
+
+          const url =
+            URL.createObjectURL(
+              blob
+            );
+
+
+          resultImg.src =
+            url;
+
+
+          downloadLink.href =
+            url;
+
+
+          downloadLink.download =
+            (
+              videoFile.name
+                .replace(
+                  /\.[^.]+$/,
+                  ''
+                ) ||
+              'converted'
+            ) +
+            '.gif';
+
+
+          result.classList.add(
+            'show'
+          );
+
+
+          progressWrap.classList.remove(
+            'show'
+          );
+
+
+          convertBtn.disabled =
+            false;
+
+
+          progressLabel.textContent =
+            'Done';
+
+        }
+      );
+
+
+      /*
+       * Start GIF rendering
+       */
+
+      gif.render();
+
+    }
+
+
+    /*
+     * Seek video to a specific time
+     */
+
+    function seekTo(
+      vid,
+      time
+    ) {
+
+      return new Promise(
+        resolve => {
+
+          function onSeeked() {
+
+            vid.removeEventListener(
+              'seeked',
+              onSeeked
+            );
+
+            resolve();
+
+          }
+
+
+          vid.addEventListener(
+            'seeked',
+            onSeeked
+          );
+
+
+          vid.currentTime =
+            time;
+
+        }
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
+```
